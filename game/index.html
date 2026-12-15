@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solmara Twinlight — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <h1>Solmara <span>Twinlight</span></h1>
+      <p id="tagline">Spot the difference · five hand-drawn twin scenes</p>
+    </div>
+    <div id="hud" aria-label="Game status">
+      <div class="stat big"><label>Remaining</label><strong id="remaining">8</strong></div>
+      <div class="stat"><label>Found</label><strong id="found">0 / 8</strong></div>
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label>Time</label><strong id="clock">2:30</strong></div>
+      <div class="stat"><label>Mistakes</label><strong id="mistakes">0</strong></div>
+    </div>
+  </header>
+
+  <section id="levelbar">
+    <div id="levelinfo">
+      <strong id="levelname">Level 1 · Harbor Dawn</strong>
+      <span id="levelsub"></span>
+    </div>
+    <nav id="leveldots" aria-label="Choose level"></nav>
+    <div id="actions">
+      <button id="hintbtn" type="button">Hint (<span id="hints">3</span>)</button>
+      <button id="restartbtn" type="button">Restart</button>
+      <button id="soundbtn" type="button" aria-pressed="true">Sound on</button>
+    </div>
+  </section>
+
+  <div id="timerwrap" aria-hidden="true"><div id="timerbar"></div></div>
+  <div id="progresswrap" aria-hidden="true"><div id="progressbar"></div></div>
+
+  <section id="panels">
+    <figure class="panel" id="panel-left">
+      <figcaption>Original</figcaption>
+      <canvas id="canvas-left" width="560" height="420" tabindex="0"
+        aria-label="Original picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div id="vs" aria-hidden="true">≠</div>
+    <figure class="panel" id="panel-right">
+      <figcaption>The twin</figcaption>
+      <canvas id="canvas-right" width="560" height="420" tabindex="0"
+        aria-label="Twin picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlaycard">
+        <p id="overlaykicker">Level complete</p>
+        <h2 id="overlaytitle">Harbor Dawn</h2>
+        <p id="overlaystars" aria-label="Stars earned"></p>
+        <p id="overlaytext"></p>
+        <div id="overlaybuttons">
+          <button id="nextbtn" type="button">Next scene →</button>
+          <button id="againbtn" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="bottombar">
+    <p id="message" role="status">Click either picture where the twins disagree.</p>
+    <p id="keys">Mouse / touch · Arrow keys + Enter to guess · <b>H</b> hint · <b>R</b> restart · <b>M</b> sound · <b>Tab</b> switch picture</p>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
